@@ -1,0 +1,3786 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banega Brand – Perfume Consultation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --orange: #ff6a00;
+        --orange-light: #ff8a30;
+        --black: #0d0d0d;
+        --dark: #1a1a1a;
+        --gray: #6b7280;
+        --border: rgba(255, 106, 0, 0.2);
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--black);
+        overflow-x: hidden;
+        color: #fff;
+      }
+      .section-eyebrow {
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(38px, 5.5vw, 30px);
+        font-weight: 400;
+        font-style: italic;
+        color: #fff;
+        margin-bottom: 10px;
+        line-height: 1.05;
+      }
+      .section-title em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .section-title span.normal {
+        font-style: normal;
+        color: #fff;
+      }
+      .section-subtitle {
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 15px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .btn-primary {
+        display: inline-block;
+        padding: 18px 60px;
+        background: linear-gradient(135deg, var(--orange) 0%, #c94000 100%);
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        color: #fff;
+        box-shadow: 0 12px 50px rgba(255, 106, 0, 0.5);
+        letter-spacing: 0.5px;
+        transition: all 0.3s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 24px 70px rgba(255, 106, 0, 0.7);
+      }
+      .pain-divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+        margin: 18px auto 52px;
+        border-radius: 2px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .hero-section {
+        position: relative;
+        overflow: hidden;
+        min-height: 100vh;
+        background: linear-gradient(
+          145deg,
+          #0a0a0a 0%,
+          #1a0a00 50%,
+          #0a0a0a 100%
+        );
+      }
+      .hero-bg-image {
+        position: absolute;
+        inset: -80px;
+        background-image: url("https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.12) saturate(0.3);
+        will-change: transform;
+      }
+      .hero-orbs-wrap {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .hero-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        animation: heroOrbFloat 8s ease-in-out infinite;
+      }
+      .hero-orb-topright {
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 106, 0, 0.12);
+        top: -200px;
+        right: -200px;
+      }
+      .hero-orb-bottomleft {
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 138, 48, 0.08);
+        bottom: -100px;
+        left: -100px;
+        animation-delay: -4s;
+      }
+      .hero-orb-center {
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 70, 0, 0.06);
+        top: 50%;
+        left: 40%;
+        animation-delay: -2s;
+      }
+      @keyframes heroOrbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        33% {
+          transform: translate(20px, -30px);
+        }
+        66% {
+          transform: translate(-20px, 20px);
+        }
+      }
+      .hero-content-wrap {
+        position: relative;
+        z-index: 10;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+        text-align: center;
+      }
+      .hero-exclusive-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 106, 0, 0.12);
+        border: 1px solid rgba(255, 106, 0, 0.35);
+        border-radius: 50px;
+        padding: 8px 24px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--orange-light);
+        font-weight: 700;
+        margin-bottom: 28px;
+        backdrop-filter: blur(20px);
+      }
+      .hero-main-heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(40px, 5.5vw, 72px);
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 10px;
+      }
+      .hero-main-heading .heading-accent {
+        color: var(--orange);
+      }
+      .hero-main-heading .heading-italic {
+        font-style: italic;
+        color: var(--orange-light);
+      }
+      .hero-speaker-subtitle {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(18px, 2.5vw, 28px);
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 50px;
+        font-style: italic;
+      }
+      .hero-speaker-subtitle b {
+        color: var(--orange-light);
+        font-style: normal;
+        font-weight: 600;
+      }
+      .hero-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.8fr 1fr;
+        gap: 20px;
+        width: 100%;
+        max-width: 1000px;
+        align-items: start;
+        margin-bottom: 24px;
+      }
+      .hero-info-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 106, 0, 0.18);
+        border-radius: 20px;
+        padding: 24px;
+        backdrop-filter: blur(40px);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        transition: all 0.4s ease;
+      }
+      .hero-info-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 106, 0, 0.5);
+        background: rgba(255, 106, 0, 0.07);
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+      .hero-event-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 106, 0, 0.25);
+        border-radius: 24px;
+        overflow: hidden;
+        backdrop-filter: blur(40px);
+        box-shadow:
+          0 40px 100px rgba(0, 0, 0, 0.6),
+          0 0 80px rgba(255, 106, 0, 0.1);
+        transition: all 0.4s ease;
+      }
+      .hero-event-card:hover {
+        transform: scale(1.02);
+      }
+      .hero-event-image {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-event-body {
+        padding: 20px 24px;
+        text-align: left;
+      }
+      .hero-event-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--orange);
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .hero-event-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .info-card-icon {
+        font-size: 28px;
+        color: var(--orange);
+        margin-bottom: 12px;
+        display: block;
+      }
+      .info-card-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gray);
+        margin-bottom: 6px;
+      }
+      .info-card-value {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1;
+      }
+      .info-card-sub {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 4px;
+      }
+      .hero-cta-group {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .hero-cta-primary {
+        padding: 18px 50px;
+        background: linear-gradient(135deg, var(--orange) 0%, #ff4500 100%);
+        border: none;
+        border-radius: 60px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 40px rgba(255, 106, 0, 0.5);
+        letter-spacing: 0.5px;
+      }
+      .hero-cta-primary:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 20px 60px rgba(255, 106, 0, 0.7);
+      }
+      .hero-cta-outline {
+        padding: 18px 32px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 60px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(20px);
+      }
+      .hero-cta-outline:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .stats-section {
+        padding: 90px 20px;
+        background: linear-gradient(
+          160deg,
+          #0d0d0d 0%,
+          #1a0800 40%,
+          #200900 60%,
+          #0d0d0d 100%
+        );
+      }
+      .stats-heading-wrap {
+        text-align: center;
+      }
+      .stats-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      .stat-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 32px 16px;
+        text-align: center;
+        backdrop-filter: blur(30px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: 0.4s;
+      }
+      .stat-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(255, 106, 0, 0.08) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: 0.4s;
+      }
+      .stat-card:hover {
+        transform: translateY(-12px) rotateX(5deg) scale(1.04);
+        border-color: rgba(255, 106, 0, 0.55);
+        background: rgba(255, 106, 0, 0.06);
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.55),
+          0 0 40px rgba(255, 106, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .stat-card:hover::before {
+        transform: scaleX(1);
+      }
+      .stat-card:hover::after {
+        opacity: 1;
+      }
+      .stat-number {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 54px;
+        font-weight: 700;
+        color: #ffff;
+        line-height: 1;
+        margin-bottom: 8px;
+        text-shadow: 0 0 30px rgba(255, 106, 0, 0.35);
+      }
+      .stat-description {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.5px;
+      }
+
+      .testimonials-section-wrap {
+        position: relative;
+        overflow: hidden;
+      }
+      .testimonials-bg-image {
+        position: absolute;
+        inset: -80px;
+        background: url("https://images.unsplash.com/photo-1541643600914-78b084683702?w=1600&q=80")
+          center/cover;
+        filter: brightness(0.18) saturate(0.6);
+        animation: testimonialsZoom 20s ease-in-out infinite alternate;
+        z-index: 0;
+      }
+      @keyframes testimonialsZoom {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.08);
+        }
+      }
+      .testimonials-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse at 65% 45%,
+            rgba(255, 106, 0, 0.1) 0%,
+            transparent 60%
+          ),
+          linear-gradient(
+            135deg,
+            rgba(10, 10, 10, 0.96) 0%,
+            rgba(20, 20, 20, 0.75) 100%
+          );
+      }
+      .testimonials-orbs-wrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        overflow: hidden;
+      }
+      .testimonials-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+      }
+      .testimonials-orb-topright {
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 106, 0, 0.1);
+        top: -150px;
+        right: -150px;
+        animation: testimonialsOrbFloat 7s ease-in-out infinite;
+      }
+      .testimonials-orb-bottomleft {
+        width: 350px;
+        height: 350px;
+        background: rgba(255, 138, 48, 0.07);
+        bottom: -80px;
+        left: 5%;
+        animation: testimonialsOrbFloat 9s ease-in-out infinite reverse;
+      }
+      .testimonials-orb-mid {
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 60, 0, 0.05);
+        top: 40%;
+        left: 30%;
+        animation: testimonialsOrbFloat 11s ease-in-out infinite;
+      }
+      @keyframes testimonialsOrbFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-28px) scale(1.06);
+        }
+      }
+      .testimonials-particles-wrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        overflow: hidden;
+      }
+      .floating-particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: rgba(255, 106, 0, 0.5);
+        animation: particleRise linear infinite;
+      }
+      @keyframes particleRise {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      .testimonials-inner-content {
+        position: relative;
+        z-index: 10;
+      }
+      .testimonials-section {
+        padding: 90px 20px;
+      }
+      .testimonials-heading-wrap {
+        text-align: center;
+      }
+      .testimonial-videos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      .testimonial-video-card {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.025);
+        backdrop-filter: blur(30px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        cursor: pointer;
+        position: relative;
+      }
+      .testimonial-video-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        box-shadow: inset 0 0 0 1px rgba(255, 106, 0, 0);
+        transition: 0.4s;
+        pointer-events: none;
+      }
+      .testimonial-video-card:hover::after {
+        box-shadow: inset 0 0 0 1px rgba(255, 106, 0, 0.5);
+      }
+      .testimonial-video-card:hover {
+        transform: translateY(-12px) rotateY(-3deg) rotateX(2deg) scale(1.02);
+        border-color: rgba(255, 106, 0, 0.5);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.6),
+          0 0 50px rgba(255, 106, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .testimonial-thumb-wrap {
+        position: relative;
+        height: 210px;
+        overflow: hidden;
+        background: #111;
+      }
+      .testimonial-thumb-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.65;
+        transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .testimonial-video-card:hover .testimonial-thumb-wrap img {
+        opacity: 0.92;
+        transform: scale(1.08);
+      }
+      .testimonial-thumb-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(
+          0deg,
+          rgba(10, 10, 10, 0.5) 0%,
+          transparent 60%
+        );
+      }
+      .play-button-circle {
+        width: 62px;
+        height: 62px;
+        background: rgba(255, 106, 0, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #fff;
+        animation: playButtonPulse 2s ease-in-out infinite;
+        transition:
+          transform 0.3s,
+          background 0.3s;
+        box-shadow: 0 4px 20px rgba(255, 106, 0, 0.5);
+      }
+      @keyframes playButtonPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 106, 0, 0.6);
+        }
+        70% {
+          box-shadow: 0 0 0 18px rgba(255, 106, 0, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 106, 0, 0);
+        }
+      }
+      .testimonial-video-card:hover .play-button-circle {
+        transform: scale(1.15);
+        background: var(--orange);
+      }
+      .sound-hint-badge {
+        background: rgba(0, 0, 0, 0.75);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 11px;
+        color: #fff;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        backdrop-filter: blur(8px);
+      }
+      .testimonial-person-info {
+        padding: 18px 22px;
+      }
+      .testimonial-person-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 19px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .testimonial-person-role {
+        font-size: 11px;
+        color: var(--orange-light);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      .register-cta-btn {
+        display: block;
+        width: fit-content;
+        margin: 52px auto 0;
+        padding: 18px 64px;
+        background: linear-gradient(135deg, var(--orange), #c94000);
+        border: none;
+        border-radius: 60px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 12px 50px rgba(255, 106, 0, 0.5);
+        letter-spacing: 0.5px;
+      }
+      .register-cta-btn:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 24px 70px rgba(255, 106, 0, 0.7);
+      }
+
+      .video-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(12px);
+      }
+      .video-modal-overlay.open {
+        display: flex;
+      }
+
+      .asw-section {
+        position: relative;
+        padding: 90px 20px;
+        background: linear-gradient(
+          160deg,
+          #0d0d0d 0%,
+          #1a0800 40%,
+          #200900 60%,
+          #0d0d0d 100%
+        );
+        overflow: hidden;
+      }
+      .asw-orb {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .asw-orb-topright {
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 106, 0, 0.08);
+        top: -180px;
+        right: -150px;
+        filter: blur(100px);
+        animation: aswOrbFloat 8s ease-in-out infinite;
+      }
+      .asw-orb-bottomleft {
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 138, 48, 0.06);
+        bottom: -80px;
+        left: -80px;
+        filter: blur(80px);
+        animation: aswOrbFloat 10s ease-in-out infinite reverse;
+      }
+      @keyframes aswOrbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(20px, -25px);
+        }
+      }
+      .asw-heading-wrap {
+        text-align: center;
+        margin-bottom: 48px;
+        position: relative;
+        z-index: 2;
+      }
+      .asw-title-divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+        margin: 14px auto 0;
+        border-radius: 2px;
+      }
+      .asw-scroll-outer {
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+        -webkit-mask: linear-gradient(
+          90deg,
+          transparent 0%,
+          #000 8%,
+          #000 92%,
+          transparent 100%
+        );
+        mask: linear-gradient(
+          90deg,
+          transparent 0%,
+          #000 8%,
+          #000 92%,
+          transparent 100%
+        );
+      }
+      .asw-track {
+        display: flex;
+        gap: 22px;
+        width: max-content;
+        animation: aswScroll 30s linear infinite;
+        cursor: grab;
+        user-select: none;
+      }
+      .asw-track:hover {
+        animation-play-state: paused;
+      }
+      .asw-track:active {
+        cursor: grabbing;
+      }
+      @keyframes aswScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .asw-card {
+        flex: 0 0 260px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(30px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+      }
+      .asw-card::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: 0.4s;
+        z-index: 2;
+      }
+      .asw-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        border-color: rgba(255, 106, 0, 0.55);
+        background: rgba(255, 106, 0, 0.07);
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.55),
+          0 0 40px rgba(255, 106, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .asw-card:hover::before {
+        transform: scaleX(1);
+      }
+      .asw-img-wrap {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: #111;
+      }
+      .asw-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        opacity: 0.75;
+        transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: saturate(0.8);
+      }
+      .asw-card:hover .asw-img-wrap img {
+        opacity: 1;
+        transform: scale(1.08);
+        filter: saturate(1.1);
+      }
+      .asw-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(10, 10, 10, 0.6) 0%,
+          transparent 60%
+        );
+      }
+      .asw-img-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(255, 106, 0, 0.9);
+        border-radius: 30px;
+        padding: 4px 12px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #fff;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(255, 106, 0, 0.4);
+      }
+      .asw-card-body {
+        padding: 18px 20px;
+      }
+      .asw-person-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 19px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .asw-person-role {
+        font-size: 11px;
+        color: var(--orange-light);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .pain-section {
+        position: relative;
+        padding: 110px 20px 100px;
+        overflow: hidden;
+      }
+      .pain-bg-image {
+        position: absolute;
+        inset: -80px;
+        background: url("https://images.unsplash.com/photo-1541643600914-78b084683702?w=1600&q=80")
+          center/cover;
+        filter: brightness(0.18) saturate(0.6);
+        animation: testimonialsZoom 20s ease-in-out infinite alternate;
+        z-index: 0;
+      }
+      .pain-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse at 35% 55%,
+            rgba(255, 106, 0, 0.1) 0%,
+            transparent 60%
+          ),
+          linear-gradient(
+            135deg,
+            rgba(10, 10, 10, 0.96) 0%,
+            rgba(20, 20, 20, 0.75) 100%
+          );
+      }
+      .pain-orbs-wrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        overflow: hidden;
+      }
+      .pain-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+      }
+      .pain-orb-topright {
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 106, 0, 0.1);
+        top: -150px;
+        right: -150px;
+        animation: testimonialsOrbFloat 7s ease-in-out infinite;
+      }
+      .pain-orb-bottomleft {
+        width: 350px;
+        height: 350px;
+        background: rgba(255, 138, 48, 0.07);
+        bottom: -80px;
+        left: 5%;
+        animation: testimonialsOrbFloat 9s ease-in-out infinite reverse;
+      }
+      .pain-orb-mid {
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 60, 0, 0.05);
+        top: 40%;
+        left: 30%;
+        animation: testimonialsOrbFloat 11s ease-in-out infinite;
+      }
+      .pain-particles-wrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        overflow: hidden;
+      }
+      .pain-label {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        margin-bottom: 14px;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+      }
+      .pain-title {
+        position: relative;
+        z-index: 10;
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(38px, 5.5vw, 30px);
+        font-weight: 400;
+        font-style: italic;
+        text-align: center;
+        color: #fff;
+        line-height: 1.05;
+        margin-bottom: 6px;
+      }
+      .pain-title em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .pain-grid {
+        position: relative;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        max-width: 920px;
+        margin: 0 auto 52px;
+      }
+      .pain-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 106, 0, 0.18);
+        border-radius: 16px;
+        padding: 22px 24px;
+        backdrop-filter: blur(30px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .pain-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+        transform: scaleY(0);
+        transition: transform 0.4s;
+        border-radius: 3px;
+      }
+      .pain-item:hover {
+        transform: translateX(8px);
+        border-color: rgba(255, 106, 0, 0.5);
+        background: rgba(255, 106, 0, 0.07);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .pain-item:hover::before {
+        transform: scaleY(1);
+      }
+      .pain-icon {
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 106, 0, 0.12);
+        border: 1px solid rgba(255, 106, 0, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--orange);
+        font-size: 18px;
+        transition: all 0.3s;
+      }
+      .pain-item:hover .pain-icon {
+        background: rgba(255, 106, 0, 0.25);
+        box-shadow: 0 0 14px rgba(255, 106, 0, 0.4);
+      }
+      .pain-text {
+        font-size: 14.5px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.65;
+        padding-top: 9px;
+      }
+      .pain-cta-wrap {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+      }
+      .pain-caption {
+        margin-top: 22px;
+        position: relative;
+        z-index: 10;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+      }
+      .pain-caption b {
+        color: var(--orange-light);
+        font-style: normal;
+      }
+
+      .d3 {
+        position: relative;
+        overflow: hidden;
+        padding: 110px 20px 100px;
+        background: linear-gradient(
+          145deg,
+          #0a0a0a 0%,
+          #1a0a00 50%,
+          #0a0a0a 100%
+        );
+      }
+      .d3-bg-image {
+        position: absolute;
+        inset: -80px;
+        background-image: url("https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.12) saturate(0.3);
+        will-change: transform;
+        z-index: 0;
+      }
+      .d3-orbs-wrap {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .d3-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        animation: heroOrbFloat 8s ease-in-out infinite;
+      }
+      .d3-orb-topright {
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 106, 0, 0.12);
+        top: -200px;
+        right: -200px;
+      }
+      .d3-orb-bottomleft {
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 138, 48, 0.08);
+        bottom: -100px;
+        left: -100px;
+        animation-delay: -4s;
+      }
+      .d3-orb-center {
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 70, 0, 0.06);
+        top: 50%;
+        left: 40%;
+        animation-delay: -2s;
+      }
+      .d3-inner {
+        position: relative;
+        z-index: 10;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .d3-eyebrow {
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .d3-h {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(38px, 5.5vw, 30px);
+        font-weight: 400;
+        font-style: italic;
+        text-align: center;
+        color: #fff;
+        line-height: 1.05;
+      }
+      .d3-h em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .d3-divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+        margin: 18px auto 56px;
+        border-radius: 2px;
+      }
+      .d3-line-wrap {
+        position: relative;
+        padding-left: 60px;
+        margin-bottom: 52px;
+      }
+      .d3-line-wrap::before {
+        content: "";
+        position: absolute;
+        left: 22px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--orange) 20%,
+          var(--orange) 80%,
+          transparent
+        );
+      }
+      .d3-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 28px;
+        position: relative;
+        transition: all 0.4s;
+      }
+      .d3-dot-wrap {
+        position: absolute;
+        left: -60px;
+        top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+      }
+      .d3-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--black);
+        border: 2px solid var(--orange);
+        box-shadow: 0 0 10px rgba(255, 106, 0, 0.5);
+        transition: all 0.3s;
+        flex-shrink: 0;
+      }
+      .d3-row:hover .d3-dot {
+        background: var(--orange);
+        box-shadow: 0 0 20px rgba(255, 106, 0, 0.8);
+        transform: scale(1.3);
+      }
+      .d3-row-body {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 26px;
+        flex: 1;
+        backdrop-filter: blur(30px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .d3-row:hover .d3-row-body {
+        border-color: rgba(255, 106, 0, 0.45);
+        background: rgba(255, 106, 0, 0.06);
+        transform: translateX(8px);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(255, 106, 0, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .d3-q {
+        font-size: 14.5px;
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.65;
+      }
+      .d3-cta-center {
+        text-align: center;
+      }
+      .d3-btn {
+        display: inline-block;
+        padding: 18px 60px;
+        background: linear-gradient(135deg, var(--orange) 0%, #c94000 100%);
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        color: #fff;
+        box-shadow: 0 12px 50px rgba(255, 106, 0, 0.5);
+        letter-spacing: 0.5px;
+        transition: all 0.3s;
+      }
+      .d3-btn:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 24px 70px rgba(255, 106, 0, 0.7);
+      }
+      .d3-caption {
+        margin-top: 22px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+        max-width: 640px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+      }
+      .d3-caption b {
+        color: var(--orange-light);
+        font-style: normal;
+      }
+
+      .urgency-section {
+        position: relative;
+        padding: 90px 20px;
+        background: linear-gradient(
+          160deg,
+          #0d0d0d 0%,
+          #200800 50%,
+          #0d0d0d 100%
+        );
+        overflow: hidden;
+        text-align: center;
+      }
+      .urgency-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+      }
+      .urgency-orb-1 {
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 106, 0, 0.1);
+        top: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .urgency-inner {
+        position: relative;
+        z-index: 10;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .urgency-countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        max-width: 500px;
+        margin: 40px auto 0;
+      }
+      .urgency-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px 20px;
+        backdrop-filter: blur(30px);
+      }
+      .urgency-icon {
+        font-size: 30px;
+        color: var(--orange);
+        margin-bottom: 12px;
+      }
+      .urgency-val {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1;
+      }
+      .urgency-lbl {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 6px;
+        letter-spacing: 0.5px;
+      }
+
+      /* =============================================
+         PACKAGES SECTION — hero-style parallax bg
+         ============================================= */
+      #packages {
+        position: relative;
+        padding: 100px 20px 110px;
+        overflow: hidden;
+        text-align: center;
+      }
+      /* Parallax background image — same as hero */
+      #packages .pkg-bg-image {
+        position: absolute;
+        inset: -80px;
+        background-image: url("https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.12) saturate(0.3);
+        will-change: transform;
+        z-index: 0;
+      }
+      /* Dark gradient overlay — same as hero */
+      #packages .pkg-bg-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(
+          145deg,
+          rgba(10, 10, 10, 0.85) 0%,
+          rgba(26, 10, 0, 0.75) 50%,
+          rgba(10, 10, 10, 0.85) 100%
+        );
+      }
+      .pkg-orb {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(100px);
+        z-index: 2;
+      }
+      .pkg-orb-1 {
+        width: 560px;
+        height: 560px;
+        background: rgba(255, 106, 0, 0.09);
+        top: -200px;
+        right: -160px;
+        animation: orbFloat 9s ease-in-out infinite;
+      }
+      .pkg-orb-2 {
+        width: 360px;
+        height: 360px;
+        background: rgba(255, 138, 48, 0.06);
+        bottom: -100px;
+        left: -80px;
+        animation: orbFloat 11s ease-in-out infinite reverse;
+      }
+      .pkg-orb-3 {
+        width: 220px;
+        height: 220px;
+        background: rgba(255, 70, 0, 0.05);
+        top: 45%;
+        left: 38%;
+        animation: orbFloat 13s ease-in-out infinite;
+      }
+      @keyframes orbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        33% {
+          transform: translate(18px, -26px);
+        }
+        66% {
+          transform: translate(-16px, 18px);
+        }
+      }
+      .pkg-next-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 106, 0, 0.1);
+        border: 1px solid rgba(255, 106, 0, 0.3);
+        border-radius: 50px;
+        padding: 8px 22px;
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--orange-light);
+        font-weight: 700;
+        margin-bottom: 44px;
+        backdrop-filter: blur(20px);
+      }
+      .pkg-head {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 0;
+      }
+      .pkg-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        max-width: 860px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .pkg-card {
+        position: relative;
+        border-radius: 24px;
+        padding: 36px 30px 30px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 106, 0, 0.18);
+        backdrop-filter: blur(10px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        text-align: left;
+        overflow: hidden;
+        transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .pkg-card::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: transform 0.4s;
+      }
+      .pkg-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 24px;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(255, 106, 0, 0.08) 0%,
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.4s;
+        pointer-events: none;
+      }
+      .pkg-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        border-color: rgba(255, 106, 0, 0.52);
+        background: rgba(255, 106, 0, 0.06);
+        box-shadow:
+          0 32px 80px rgba(0, 0, 0, 0.6),
+          0 0 50px rgba(255, 106, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .pkg-card:hover::before {
+        transform: scaleX(1);
+      }
+      .pkg-card:hover::after {
+        opacity: 1;
+      }
+      .pkg-card.featured {
+        border-color: rgba(255, 106, 0, 0.32);
+        box-shadow:
+          0 12px 50px rgba(0, 0, 0, 0.5),
+          0 0 60px rgba(255, 106, 0, 0.07),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      .pkg-tier-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+      .badge-starter {
+        background: rgba(255, 106, 0, 0.12);
+        color: var(--orange-light);
+        border: 1px solid rgba(255, 106, 0, 0.28);
+      }
+      .badge-full {
+        background: rgba(201, 64, 0, 0.18);
+        color: #ff7a40;
+        border: 1px solid rgba(201, 64, 0, 0.38);
+      }
+      .pkg-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255, 106, 0, 0.3);
+        transition: all 0.35s;
+      }
+      .pkg-icon.starter-icon {
+        background: rgba(255, 106, 0, 0.1);
+        color: var(--orange);
+      }
+      .pkg-icon.full-icon {
+        background: rgba(201, 64, 0, 0.14);
+        color: #ff8855;
+      }
+      .pkg-card:hover .pkg-icon {
+        box-shadow: 0 0 18px rgba(255, 106, 0, 0.38);
+        background: rgba(255, 106, 0, 0.18);
+      }
+      .pkg-price {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 50px;
+        font-weight: 700;
+        color: var(--orange);
+        line-height: 1;
+        margin-bottom: 4px;
+        text-shadow: 0 0 30px rgba(255, 106, 0, 0.28);
+      }
+      .pkg-card-label {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 14px;
+      }
+      .pkg-card-title {
+        font-family: "DM Serif Display", serif;
+        font-style: italic;
+        font-size: 24px;
+        color: #fff;
+        margin-bottom: 3px;
+      }
+      .pkg-card-subtitle {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: rgba(255, 106, 0, 0.7);
+        margin-bottom: 22px;
+      }
+      .pkg-card-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(255, 106, 0, 0.12);
+        margin-bottom: 20px;
+      }
+      .pkg-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-bottom: 28px;
+      }
+      .pkg-features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.68);
+        line-height: 1.55;
+      }
+      .feat-check {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(255, 106, 0, 0.1);
+        border: 1px solid rgba(255, 106, 0, 0.32);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--orange);
+        font-size: 11px;
+        margin-top: 1px;
+        transition: all 0.3s;
+      }
+      .pkg-card:hover .feat-check {
+        background: rgba(255, 106, 0, 0.2);
+        box-shadow: 0 0 8px rgba(255, 106, 0, 0.3);
+      }
+      .pkg-cta-btn {
+        display: block;
+        width: 100%;
+        padding: 14px 20px;
+        border-radius: 50px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.3s;
+        border: none;
+      }
+      .btn-starter {
+        background: linear-gradient(135deg, var(--orange) 0%, #c94000 100%);
+        color: #fff;
+        box-shadow: 0 8px 28px rgba(255, 106, 0, 0.4);
+      }
+      .btn-starter:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 44px rgba(255, 106, 0, 0.58);
+      }
+      .btn-full {
+        background: transparent;
+        color: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(255, 106, 0, 0.38) !important;
+      }
+      .btn-full:hover {
+        background: rgba(255, 106, 0, 0.1);
+        color: #fff;
+        border-color: rgba(255, 106, 0, 0.65) !important;
+      }
+      .pkg-cta-note {
+        margin-top: 9px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.25);
+        text-align: center;
+        letter-spacing: 0.3px;
+      }
+      .pkg-caption {
+        position: relative;
+        z-index: 2;
+        margin-top: 52px;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 20px;
+        color: rgba(255, 255, 255, 0.38);
+        text-align: center;
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.65;
+      }
+      .pkg-caption b {
+        color: var(--orange-light);
+        font-style: normal;
+      }
+
+      .a3 {
+        position: relative;
+        padding: 110px 24px 100px;
+        background: linear-gradient(
+          160deg,
+          #0d0d0d 0%,
+          #1a0800 40%,
+          #200900 60%,
+          #0d0d0d 100%
+        );
+        overflow: hidden;
+      }
+      .a3-orb {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: rgba(255, 106, 0, 0.08);
+        top: -150px;
+        right: -150px;
+        filter: blur(120px);
+        pointer-events: none;
+        animation: aswOrbFloat 7s ease-in-out infinite;
+      }
+      .a3-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 1080px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 72px;
+        align-items: start;
+      }
+      .a3-pcol {
+        position: sticky;
+        top: 40px;
+      }
+      .a3-imgwrap {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 106, 0, 0.25);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .a3-imgwrap img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        display: block;
+      }
+      .a3-pname {
+        margin-top: 20px;
+        text-align: center;
+      }
+      .a3-pname h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .a3-pname span {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 600;
+      }
+      .a3-ccol {
+        padding-top: 4px;
+      }
+      .a3-eyebrow {
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .a3-h {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(30px, 3.5vw, 50px);
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.15;
+        margin-bottom: 48px;
+      }
+      .a3-h em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .a3-tl {
+        position: relative;
+        padding-left: 44px;
+      }
+      .a3-tl::before {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--orange) 15%,
+          var(--orange) 85%,
+          transparent
+        );
+      }
+      .a3-ti {
+        position: relative;
+        margin-bottom: 28px;
+      }
+      .a3-tdot {
+        position: absolute;
+        left: -44px;
+        top: 10px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--black);
+        border: 2px solid var(--orange);
+        box-shadow: 0 0 12px rgba(255, 106, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+      .a3-tdot i {
+        font-size: 11px;
+        color: var(--orange);
+        transition: all 0.3s;
+      }
+      .a3-tb {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 22px;
+        backdrop-filter: blur(30px);
+        transition: all 0.4s;
+      }
+      .a3-ti:hover .a3-tb {
+        border-color: rgba(255, 106, 0, 0.45);
+        background: rgba(255, 106, 0, 0.06);
+        transform: translateX(6px);
+      }
+      .a3-ti:hover .a3-tdot {
+        background: var(--orange);
+        box-shadow: 0 0 20px rgba(255, 106, 0, 0.8);
+      }
+      .a3-ti:hover .a3-tdot i {
+        color: #fff;
+      }
+      .a3-tt {
+        font-size: 14.5px;
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.6;
+      }
+      .a3-tt strong {
+        color: #fff;
+        font-size: 15px;
+        display: block;
+        margin-bottom: 3px;
+      }
+      @media (max-width: 860px) {
+        .a3-inner {
+          grid-template-columns: 1fr;
+        }
+        .a3-pcol {
+          position: static;
+          max-width: 320px;
+          margin: 0 auto;
+        }
+      }
+
+      #d5 {
+        width: 100%;
+        background: #0a0a0a;
+        padding: 90px 0 100px;
+      }
+      .d5-head {
+        text-align: center;
+        padding: 0 24px;
+        margin-bottom: 80px;
+      }
+      .d5-eyebrow {
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .d5-title {
+        font-family: "DM Serif Display", serif;
+        font-style: italic;
+        font-size: clamp(40px, 6vw, 84px);
+        color: #fff;
+        line-height: 1.05;
+        margin-bottom: 18px;
+      }
+      .d5-title span {
+        color: var(--orange);
+      }
+      .d5-sub {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.42);
+        max-width: 480px;
+        margin: 0 auto;
+        line-height: 1.75;
+      }
+      .d5-chapter {
+        display: grid;
+        grid-template-columns: 1fr 72px 1fr;
+        align-items: center;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 32px 90px;
+      }
+      .d5-chapter:last-child {
+        padding-bottom: 0;
+      }
+      .d5-chapter.flip .d5-ch-img-col {
+        order: 3;
+      }
+      .d5-chapter.flip .d5-timeline-col {
+        order: 2;
+      }
+      .d5-chapter.flip .d5-ch-copy-col {
+        order: 1;
+      }
+      .d5-timeline-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        align-self: stretch;
+      }
+      .d5-tline {
+        width: 2px;
+        flex: 1;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 106, 0, 0.55),
+          rgba(255, 106, 0, 0.1)
+        );
+      }
+      .d5-tnode {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--orange), #c94000);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+        box-shadow: 0 0 28px rgba(255, 106, 0, 0.55);
+        flex-shrink: 0;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+      }
+      .d5-tline2 {
+        width: 2px;
+        flex: 1;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 106, 0, 0.1),
+          rgba(255, 106, 0, 0.55)
+        );
+      }
+      .d5-tline2.fade {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 106, 0, 0.1),
+          transparent
+        );
+      }
+      .d5-ch-img-wrap {
+        position: relative;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 106, 0, 0.22);
+        box-shadow:
+          0 28px 64px rgba(0, 0, 0, 0.55),
+          0 0 40px rgba(255, 106, 0, 0.07);
+      }
+      .d5-ch-img-wrap img {
+        width: 100%;
+        height: 360px;
+        object-fit: cover;
+        display: block;
+        filter: saturate(0.8) brightness(0.88);
+        transition:
+          filter 0.6s ease,
+          transform 0.6s ease;
+      }
+      .d5-ch-img-wrap:hover img {
+        filter: saturate(1.05) brightness(1);
+        transform: scale(1.04);
+      }
+      .d5-ch-img-badge {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        background: rgba(255, 106, 0, 0.92);
+        border-radius: 30px;
+        padding: 5px 16px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #fff;
+        backdrop-filter: blur(8px);
+      }
+      .d5-ch-copy-col {
+        padding: 24px 36px;
+      }
+      .d5-ch-tag {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .d5-ch-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(34px, 3.8vw, 54px);
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+      .d5-ch-name em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .d5-ch-divider {
+        width: 52px;
+        height: 2px;
+        margin-bottom: 18px;
+        background: linear-gradient(90deg, var(--orange), transparent);
+      }
+      .d5-ch-desc {
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 26px;
+      }
+      .d5-ch-notes {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+      .d5-ch-note {
+        padding: 5px 15px;
+        background: rgba(255, 106, 0, 0.08);
+        border: 1px solid rgba(255, 106, 0, 0.28);
+        border-radius: 20px;
+        font-size: 11px;
+        color: var(--orange-light);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .d5-ch-price-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .d5-ch-price {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--orange);
+        line-height: 1;
+      }
+      .d5-ch-btn {
+        padding: 13px 32px;
+        background: linear-gradient(135deg, var(--orange), #c94000);
+        border: none;
+        border-radius: 40px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fff;
+        cursor: pointer;
+        letter-spacing: 0.4px;
+        box-shadow: 0 8px 28px rgba(255, 106, 0, 0.42);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .d5-ch-btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 16px 46px rgba(255, 106, 0, 0.62);
+      }
+      #value-stack {
+        width: 100%;
+        background: #0d0d0d;
+        padding: 100px 0 110px;
+        border-top: 1px solid rgba(255, 106, 0, 0.12);
+      }
+      .vs-inner {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      .vs-eyebrow {
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .vs-title {
+        font-family: "DM Serif Display", serif;
+        font-style: italic;
+        font-size: clamp(36px, 5vw, 68px);
+        color: #fff;
+        text-align: center;
+        line-height: 1.08;
+        margin-bottom: 12px;
+      }
+      .vs-title span {
+        color: var(--orange);
+      }
+      .vs-sub {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.38);
+        text-align: center;
+        margin-bottom: 60px;
+        line-height: 1.7;
+      }
+      .vs-card {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 106, 0, 0.07),
+          rgba(255, 106, 0, 0.02)
+        );
+        border: 1px solid rgba(255, 106, 0, 0.2);
+        border-radius: 24px;
+        padding: 44px 48px;
+        margin-bottom: 28px;
+      }
+      .vs-card-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 24px;
+      }
+      .vs-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .vs-item:last-child {
+        border-bottom: none;
+      }
+      .vs-item-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .vs-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(255, 106, 0, 0.12);
+        border: 1px solid rgba(255, 106, 0, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .vs-icon i {
+        color: var(--orange);
+        font-size: 16px;
+      }
+      .vs-item-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.3;
+      }
+      .vs-item-hint {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.36);
+        margin-top: 2px;
+      }
+      .vs-item-price {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: line-through;
+        text-decoration-color: rgba(255, 106, 0, 0.4);
+      }
+      .vs-total-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 28px;
+        background: rgba(255, 106, 0, 0.08);
+        border: 1px solid rgba(255, 106, 0, 0.3);
+        border-radius: 14px;
+        margin-top: 28px;
+      }
+      .vs-total-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.6);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .vs-total-price {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: line-through;
+        text-decoration-color: rgba(255, 106, 0, 0.5);
+      }
+      .vs-cta-wrap {
+        text-align: center;
+        margin-top: 48px;
+      }
+      .vs-cta-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.35);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+      }
+      .vs-price-big {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(60px, 9vw, 110px);
+        font-weight: 700;
+        color: var(--orange);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      .vs-price-note {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 36px;
+        letter-spacing: 0.5px;
+      }
+      .vs-btn {
+        display: inline-block;
+        padding: 18px 56px;
+        background: linear-gradient(135deg, var(--orange), #c94000);
+        border: none;
+        border-radius: 50px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        color: #fff;
+        cursor: pointer;
+        letter-spacing: 0.5px;
+        box-shadow: 0 12px 40px rgba(255, 106, 0, 0.5);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        text-decoration: none;
+      }
+      .vs-btn:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 24px 60px rgba(255, 106, 0, 0.65);
+      }
+      .vs-urgency {
+        margin-top: 18px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.35);
+        letter-spacing: 0.3px;
+      }
+      .vs-urgency span {
+        color: var(--orange);
+        font-weight: 700;
+      }
+      .vs-badge-row {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 36px;
+      }
+      .vs-badge {
+        padding: 6px 18px;
+        border: 1px solid rgba(255, 106, 0, 0.25);
+        border-radius: 30px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.45);
+        font-weight: 600;
+      }
+
+      .final-cta-section {
+        position: relative;
+        overflow: hidden;
+        padding: 120px 20px;
+        background: linear-gradient(
+          145deg,
+          #0a0a0a 0%,
+          #1a0a00 50%,
+          #0a0a0a 100%
+        );
+        text-align: center;
+      }
+      .final-cta-bg {
+        position: absolute;
+        inset: -80px;
+        background-image: url("https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.1) saturate(0.2);
+      }
+      .final-cta-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+      }
+      .final-cta-orb-1 {
+        width: 700px;
+        height: 700px;
+        background: rgba(255, 106, 0, 0.14);
+        top: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .final-cta-inner {
+        position: relative;
+        z-index: 10;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .final-cta-inner .section-title {
+        margin-bottom: 20px;
+      }
+      .final-cta-btn {
+        padding: 22px 72px;
+        background: linear-gradient(135deg, var(--orange) 0%, #c94000 100%);
+        border: none;
+        border-radius: 60px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 16px 60px rgba(255, 106, 0, 0.6);
+        letter-spacing: 0.5px;
+      }
+      .final-cta-btn:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 28px 80px rgba(255, 106, 0, 0.8);
+      }
+      .final-cta-note {
+        margin-top: 20px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      @media (max-width: 992px) {
+        .stats-cards-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .testimonial-videos-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 860px) {
+        .d5-chapter {
+          grid-template-columns: 1fr;
+          padding: 0 20px 64px;
+          gap: 28px;
+        }
+        .d5-ch-img-col {
+          order: 1 !important;
+        }
+        .d5-timeline-col {
+          display: none !important;
+        }
+        .d5-ch-copy-col {
+          order: 2 !important;
+          padding: 0;
+        }
+        .d5-ch-img-wrap img {
+          height: 280px;
+        }
+        .vs-card {
+          padding: 32px 28px;
+        }
+        .vs-inner {
+          padding: 0 20px;
+        }
+      }
+      @media (max-width: 768px) {
+        .hero-info-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-cards-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .testimonial-videos-grid {
+          grid-template-columns: 1fr;
+        }
+        .pain-grid {
+          grid-template-columns: 1fr;
+        }
+        .urgency-countdown-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pkg-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 520px) {
+        .d3-line-wrap {
+          padding-left: 44px;
+        }
+        .d3-line-wrap::before {
+          left: 14px;
+        }
+        .d3-dot-wrap {
+          left: -44px;
+          width: 30px;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero-cta-group {
+          flex-direction: column;
+          align-items: center;
+        }
+        .hero-cta-primary,
+        .hero-cta-outline {
+          width: 100%;
+          max-width: 320px;
+          text-align: center;
+        }
+        .d5-ch-name {
+          font-size: 32px;
+        }
+        .d5-ch-price {
+          font-size: 32px;
+        }
+        .d5-ch-img-wrap img {
+          height: 240px;
+        }
+        .d5-chapter {
+          padding: 0 16px 56px;
+        }
+        .vs-card {
+          padding: 24px 20px;
+        }
+        .vs-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .vs-item-price {
+          align-self: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero-section">
+      <div class="hero-bg-image" data-parallax="0.25"></div>
+      <div class="hero-orbs-wrap">
+        <div class="hero-orb hero-orb-topright"></div>
+        <div class="hero-orb hero-orb-bottomleft"></div>
+        <div class="hero-orb hero-orb-center"></div>
+      </div>
+      <div class="hero-content-wrap">
+        <div class="reveal">
+          <div class="hero-exclusive-badge">
+            <i class="bi bi-stars"></i>Exclusive 1:1 Consultation · 2026<i
+              class="bi bi-stars"
+            ></i>
+          </div>
+          <h1 class="hero-main-heading">
+            Launch Your Perfume Brand —<br /><span class="heading-italic"
+              >Without Costly</span
+            ><br /><span class="heading-accent">Mistakes</span>
+          </h1>
+          <p class="hero-speaker-subtitle">
+            Get a 2-Hour 1:1 Consultation with <b>Mayank Tiwari</b> (Product
+            Launch Coach) Only ₹499
+          </p>
+        </div>
+        <div class="reveal hero-info-grid" style="transition-delay: 0.2s">
+          <div>
+            <div class="hero-info-card" style="margin-bottom: 12px">
+              <span class="info-card-icon"><i class="bi bi-map-fill"></i></span>
+              <div class="info-card-label">You Will Get</div>
+              <div class="info-card-value">Roadmap</div>
+              <div class="info-card-sub">Idea to Launch</div>
+            </div>
+            <div class="hero-info-card">
+              <span class="info-card-icon"
+                ><i class="bi bi-box-seam-fill"></i
+              ></span>
+              <div class="info-card-label">Guidance</div>
+              <div class="info-card-value">Packaging</div>
+              <div class="info-card-sub">Branding Clarity</div>
+            </div>
+          </div>
+          <div class="hero-event-card">
+            <img
+              src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=700&q=80"
+              class="hero-event-image"
+              alt="Perfume Brand"
+            />
+            <div class="hero-event-body">
+              <div class="hero-event-eyebrow">2-Hour Deep Dive Session</div>
+              <div class="hero-event-title">
+                Start Your Own Perfume Brand with Real Manufacturer Guidance &
+                Budget Clarity
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="hero-info-card" style="margin-bottom: 12px">
+              <span class="info-card-icon"
+                ><i class="bi bi-people-fill"></i
+              ></span>
+              <div class="info-card-label">Connections</div>
+              <div class="info-card-value">Real Mfg.</div>
+              <div class="info-card-sub">Trusted Network</div>
+            </div>
+            <div class="hero-info-card">
+              <span class="info-card-icon"
+                ><i class="bi bi-currency-rupee"></i
+              ></span>
+              <div class="info-card-label">Budget Breakdown</div>
+              <div class="info-card-value">Margins</div>
+              <div class="info-card-sub">Profit Strategy</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal hero-cta-group" style="transition-delay: 0.35s">
+          <button class="hero-cta-primary">
+            🟠 Book 1:1 Consultation @ ₹499
+          </button>
+          <button class="hero-cta-outline">
+            <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stats-heading-wrap reveal">
+        <div class="section-eyebrow">Track Record</div>
+        <h2 class="section-title">
+          <span class="normal">Numbers</span> <em>That Speak</em>
+        </h2>
+        <p class="section-subtitle">Trusted by 600+ businesses across India</p>
+      </div>
+      <div class="pain-divider reveal visible"></div>
+      <div class="stats-cards-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number">600+</div>
+          <div class="stat-description">Businesses Worked With</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay: 0.08s">
+          <div class="stat-number">2Hr</div>
+          <div class="stat-description">Deep Dive Session</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay: 0.16s">
+          <div class="stat-number">₹499</div>
+          <div class="stat-description">Only Consultation Fee</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay: 0.24s">
+          <div class="stat-number">10+</div>
+          <div class="stat-description">Slots Per Day (Limited)</div>
+        </div>
+        <div class="stat-card reveal" style="transition-delay: 0.32s">
+          <div class="stat-number">₹7K+</div>
+          <div class="stat-description">Value You Receive</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="a3">
+      <div class="a3-orb"></div>
+      <div class="a3-inner">
+        <div class="a3-pcol reveal">
+          <div class="a3-imgwrap">
+            <img
+              src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600&q=80"
+              alt="Mayank Tiwari"
+            />
+          </div>
+          <div class="a3-pname">
+            <h3>Mayank Tiwari</h3>
+            <span>Founder – Banega Brand</span>
+          </div>
+        </div>
+        <div class="a3-ccol">
+          <div class="a3-eyebrow reveal">✦ About Your Coach</div>
+          <h2 class="a3-h reveal" style="transition-delay: 0.08s">
+            Meet Your <em>Product<br />Launch</em> Coach
+          </h2>
+          <div class="a3-tl">
+            <div class="a3-ti reveal" style="transition-delay: 0.14s">
+              <div class="a3-tdot"><i class="bi bi-people-fill"></i></div>
+              <div class="a3-tb">
+                <div class="a3-tt">
+                  <strong>600+ Businesses</strong>Personally worked with over
+                  six hundred business owners across product categories in
+                  India.
+                </div>
+              </div>
+            </div>
+            <div class="a3-ti reveal" style="transition-delay: 0.2s">
+              <div class="a3-tdot"><i class="bi bi-diagram-3-fill"></i></div>
+              <div class="a3-tb">
+                <div class="a3-tt">
+                  <strong>Strong Manufacturer Network</strong>Direct access to
+                  verified manufacturers — skip the middlemen and launch faster.
+                </div>
+              </div>
+            </div>
+            <div class="a3-ti reveal" style="transition-delay: 0.26s">
+              <div class="a3-tdot">
+                <i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <div class="a3-tb">
+                <div class="a3-tt">
+                  <strong>Real Execution Experience</strong>Not just theory.
+                  Every system taught has been tested in real businesses with
+                  real money.
+                </div>
+              </div>
+            </div>
+            <div class="a3-ti reveal" style="transition-delay: 0.32s">
+              <div class="a3-tdot">
+                <i class="bi bi-rocket-takeoff-fill"></i>
+              </div>
+              <div class="a3-tb">
+                <div class="a3-tt">
+                  <strong>Founder – Banega Brand</strong>Built a movement to
+                  help Indian entrepreneurs launch profitable products with
+                  confidence.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials-section-wrap">
+      <div class="testimonials-bg-image" id="testimonialsBgImage"></div>
+      <div class="testimonials-overlay"></div>
+      <div class="testimonials-orbs-wrap">
+        <div class="testimonials-orb testimonials-orb-topright"></div>
+        <div class="testimonials-orb testimonials-orb-bottomleft"></div>
+        <div class="testimonials-orb testimonials-orb-mid"></div>
+      </div>
+      <div class="testimonials-particles-wrap" id="testimonialsParticles"></div>
+      <div class="testimonials-inner-content testimonials-section">
+        <div class="testimonials-heading-wrap reveal">
+          <div class="section-eyebrow">✦ This Is For You If…</div>
+          <h2 class="section-title">
+            <span class="normal">Is This The Right</span><br /><em
+              >Consultation For You?</em
+            >
+          </h2>
+          <p class="section-subtitle">
+            Meet founders who started exactly where you are now.
+          </p>
+        </div>
+        <div class="pain-divider reveal visible"></div>
+        <div class="testimonial-videos-grid">
+          <div
+            class="testimonial-video-card reveal"
+            onclick="
+              openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')
+            "
+          >
+            <div class="testimonial-thumb-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80"
+                alt=""
+              />
+              <div class="testimonial-thumb-overlay">
+                <div class="play-button-circle">
+                  <i class="bi bi-play-fill"></i>
+                </div>
+                <div class="sound-hint-badge">
+                  <i class="bi bi-volume-mute-fill"></i> Enable sound
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-person-info">
+              <div class="testimonial-person-name">Rohan Sharma</div>
+              <div class="testimonial-person-role">
+                Perfume Brand Founder · Delhi
+              </div>
+            </div>
+          </div>
+          <div
+            class="testimonial-video-card reveal"
+            style="transition-delay: 0.1s"
+            onclick="
+              openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')
+            "
+          >
+            <div class="testimonial-thumb-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80"
+                alt=""
+              />
+              <div class="testimonial-thumb-overlay">
+                <div class="play-button-circle">
+                  <i class="bi bi-play-fill"></i>
+                </div>
+                <div class="sound-hint-badge">
+                  <i class="bi bi-volume-mute-fill"></i> Enable sound
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-person-info">
+              <div class="testimonial-person-name">Priya Mehta</div>
+              <div class="testimonial-person-role">
+                Fragrance Entrepreneur · Mumbai
+              </div>
+            </div>
+          </div>
+          <div
+            class="testimonial-video-card reveal"
+            style="transition-delay: 0.2s"
+            onclick="
+              openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')
+            "
+          >
+            <div class="testimonial-thumb-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80"
+                alt=""
+              />
+              <div class="testimonial-thumb-overlay">
+                <div class="play-button-circle">
+                  <i class="bi bi-play-fill"></i>
+                </div>
+                <div class="sound-hint-badge">
+                  <i class="bi bi-volume-mute-fill"></i> Enable sound
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-person-info">
+              <div class="testimonial-person-name">Amit Verma</div>
+              <div class="testimonial-person-role">
+                D2C Brand Owner · Jaipur
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="register-cta-btn reveal" style="transition-delay: 0.3s">
+          🟠 Book Your 1:1 @ ₹499 Now!
+        </button>
+      </div>
+    </section>
+
+    <div
+      class="video-modal-overlay"
+      id="videoModalOverlay"
+      onclick="closeVideoModal(event)"
+    >
+      <div
+        style="position: relative; width: min(780px, 90vw); aspect-ratio: 16/9"
+      >
+        <button
+          onclick="closeVideoModal()"
+          style="
+            position: absolute;
+            top: -44px;
+            right: 0;
+            background: var(--orange);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          &times;
+        </button>
+        <iframe
+          id="videoEmbedFrame"
+          width="100%"
+          height="100%"
+          frameborder="0"
+          allow="autoplay; fullscreen"
+          style="border-radius: 14px"
+        ></iframe>
+      </div>
+    </div>
+
+    <section class="asw-section">
+      <div class="asw-orb asw-orb-topright"></div>
+      <div class="asw-orb asw-orb-bottomleft"></div>
+      <div class="asw-heading-wrap reveal">
+        <div class="section-eyebrow">✦ About Your Coach</div>
+        <h2 class="section-title">
+          <span class="normal">Meet</span> <em>Mayank Tiwari</em>
+        </h2>
+        <p class="section-subtitle">
+          Founder – Banega Brand · Real execution experience, not just theory
+        </p>
+        <div class="asw-title-divider"></div>
+      </div>
+      <div class="asw-scroll-outer">
+        <div class="asw-track" id="aswTrack">
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Founder</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Banega Brand</div>
+              <div class="asw-person-role">Product Launch Consultancy</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Network</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Manufacturer Access</div>
+              <div class="asw-person-role">Verified & Trusted Suppliers</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Branding</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Brand Strategy</div>
+              <div class="asw-person-role">Packaging & Positioning</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Experience</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">600+ Businesses</div>
+              <div class="asw-person-role">Consulted & Launched</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Launch</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Online + Offline</div>
+              <div class="asw-person-role">Complete Launch Support</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Profit</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Margin Planning</div>
+              <div class="asw-person-role">₹50K to ₹5L Roadmaps</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Clarity</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Idea Validation</div>
+              <div class="asw-person-role">Before You Invest a Rupee</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Execution</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Real Experience</div>
+              <div class="asw-person-role">Not Just Theory</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Founder</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Banega Brand</div>
+              <div class="asw-person-role">Product Launch Consultancy</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Network</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Manufacturer Access</div>
+              <div class="asw-person-role">Verified & Trusted Suppliers</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Branding</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Brand Strategy</div>
+              <div class="asw-person-role">Packaging & Positioning</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Experience</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">600+ Businesses</div>
+              <div class="asw-person-role">Consulted & Launched</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Launch</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Online + Offline</div>
+              <div class="asw-person-role">Complete Launch Support</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Profit</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Margin Planning</div>
+              <div class="asw-person-role">₹50K to ₹5L Roadmaps</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Clarity</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Idea Validation</div>
+              <div class="asw-person-role">Before You Invest a Rupee</div>
+            </div>
+          </div>
+          <div class="asw-card">
+            <div class="asw-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=520&q=80"
+                alt=""
+              />
+              <div class="asw-img-overlay"></div>
+              <div class="asw-img-badge">Execution</div>
+            </div>
+            <div class="asw-card-body">
+              <div class="asw-person-name">Real Experience</div>
+              <div class="asw-person-role">Not Just Theory</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pain-section">
+      <div class="pain-bg-image"></div>
+      <div class="pain-overlay"></div>
+      <div class="pain-orbs-wrap">
+        <div class="pain-orb pain-orb-topright"></div>
+        <div class="pain-orb pain-orb-bottomleft"></div>
+        <div class="pain-orb pain-orb-mid"></div>
+      </div>
+      <div class="pain-particles-wrap" id="painParticles"></div>
+      <div class="pain-label reveal">✦ The Real Problem</div>
+      <h2 class="pain-title reveal">
+        Why Most Perfume Brands<br /><em>Fail Before Launch</em>
+      </h2>
+      <div class="pain-divider reveal"></div>
+      <div class="pain-grid">
+        <div class="pain-item reveal">
+          <div class="pain-icon"><i class="bi bi-x-circle-fill"></i></div>
+          <div class="pain-text">
+            Wrong manufacturer selection — you pay more, get less quality, and
+            lose trust in your product.
+          </div>
+        </div>
+        <div class="pain-item reveal" style="transition-delay: 0.07s">
+          <div class="pain-icon"><i class="bi bi-x-circle-fill"></i></div>
+          <div class="pain-text">
+            Over-spending on packaging before even validating your idea or
+            testing the market.
+          </div>
+        </div>
+        <div class="pain-item reveal" style="transition-delay: 0.14s">
+          <div class="pain-icon"><i class="bi bi-x-circle-fill"></i></div>
+          <div class="pain-text">
+            No clear pricing strategy — you either underprice and lose margin or
+            overprice and lose customers.
+          </div>
+        </div>
+        <div class="pain-item reveal" style="transition-delay: 0.21s">
+          <div class="pain-icon"><i class="bi bi-x-circle-fill"></i></div>
+          <div class="pain-text">
+            No brand positioning — you look like every other brand and no one
+            remembers you.
+          </div>
+        </div>
+      </div>
+      <div class="pain-cta-wrap reveal" style="transition-delay: 0.28s">
+        <button class="btn-primary">
+          ⚡ Avoid All This in One 2-Hour Session
+        </button>
+        <p class="pain-caption">
+          Invest <b>₹499</b> today. Save lakhs in costly mistakes tomorrow.
+        </p>
+      </div>
+    </section>
+
+    <section class="d3">
+      <div class="d3-bg-image"></div>
+      <div class="d3-orbs-wrap">
+        <div class="d3-orb d3-orb-topright"></div>
+        <div class="d3-orb d3-orb-bottomleft"></div>
+        <div class="d3-orb d3-orb-center"></div>
+      </div>
+      <div class="d3-inner">
+        <div class="d3-eyebrow reveal">✦ What You Get</div>
+        <h2 class="d3-h reveal">
+          What Happens in This<br /><em>2-Hour Consultation</em>
+        </h2>
+        <div class="d3-divider reveal"></div>
+        <div class="d3-line-wrap">
+          <div class="d3-row reveal">
+            <div class="d3-dot-wrap"><div class="d3-dot"></div></div>
+            <div class="d3-row-body">
+              <div class="d3-q">
+                Your idea validation — we evaluate your perfume concept, niche,
+                and market potential before you invest a single rupee.
+              </div>
+            </div>
+          </div>
+          <div class="d3-row reveal" style="transition-delay: 0.08s">
+            <div class="d3-dot-wrap"><div class="d3-dot"></div></div>
+            <div class="d3-row-body">
+              <div class="d3-q">
+                Budget planning — complete ₹50K to ₹5L roadmap tailored to your
+                investment capacity and goals.
+              </div>
+            </div>
+          </div>
+          <div class="d3-row reveal" style="transition-delay: 0.16s">
+            <div class="d3-dot-wrap"><div class="d3-dot"></div></div>
+            <div class="d3-row-body">
+              <div class="d3-q">
+                Manufacturer connections — access to Mayank's verified, trusted
+                supplier network so you never get cheated.
+              </div>
+            </div>
+          </div>
+          <div class="d3-row reveal" style="transition-delay: 0.24s">
+            <div class="d3-dot-wrap"><div class="d3-dot"></div></div>
+            <div class="d3-row-body">
+              <div class="d3-q">
+                Bottle & packaging direction — choose the right materials,
+                design language, and vendors for your brand aesthetic.
+              </div>
+            </div>
+          </div>
+          <div class="d3-row reveal" style="transition-delay: 0.32s">
+            <div class="d3-dot-wrap"><div class="d3-dot"></div></div>
+            <div class="d3-row-body">
+              <div class="d3-q">
+                Pricing & profit strategy — calculate your cost, set the right
+                MRP, and protect your margins from day one.
+              </div>
+            </div>
+          </div>
+          <div class="d3-row reveal" style="transition-delay: 0.4s">
+            <div class="d3-dot-wrap"><div class="d3-dot"></div></div>
+            <div class="d3-row-body">
+              <div class="d3-q">
+                Launch plan (online + offline) — a step-by-step roadmap to your
+                first sale, whether on Instagram, marketplaces, or retail.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d3-cta-center reveal" style="transition-delay: 0.48s">
+          <button class="d3-btn">🟠 Book 1:1 Consultation @ ₹499</button>
+          <p class="d3-caption">
+            You will leave with <b>complete clarity</b> and next steps —
+            guaranteed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="urgency-section">
+      <div class="urgency-orb urgency-orb-1"></div>
+      <div class="urgency-inner">
+        <div class="section-eyebrow reveal">✦ Urgency</div>
+        <h2 class="section-title reveal">
+          <span class="normal">Limited Consultation</span><br /><em
+            >Slots Available</em
+          >
+        </h2>
+        <p class="section-subtitle reveal" style="margin-top: 8px">
+          This is a personalized 1:1 session — not a webinar. Mayank works with
+          a small number of founders every day to give you his full attention.
+        </p>
+        <div class="pain-divider reveal visible"></div>
+        <div class="urgency-countdown-grid">
+          <div class="urgency-card reveal">
+            <div class="urgency-icon">
+              <i class="bi bi-person-check-fill"></i>
+            </div>
+            <div class="urgency-val">10</div>
+            <div class="urgency-lbl">Founders Per Day (Max)</div>
+          </div>
+          <div class="urgency-card reveal" style="transition-delay: 0.1s">
+            <div class="urgency-icon">
+              <i class="bi bi-camera-video-fill"></i>
+            </div>
+            <div class="urgency-val">1:1</div>
+            <div class="urgency-lbl">Personalized Session (Not Webinar)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES SECTION — parallax bg same as hero -->
+    <section id="packages">
+      <!-- Parallax background image (same photo as hero) -->
+      <div class="pkg-bg-image" id="pkgBgImage"></div>
+
+      <div class="pkg-orb pkg-orb-1"></div>
+      <div class="pkg-orb pkg-orb-2"></div>
+      <div class="pkg-orb pkg-orb-3"></div>
+      <div class="pkg-head">
+        <div class="section-eyebrow reveal">✦ Your Packages</div>
+        <h2 class="section-title reveal">
+          <span class="normal">Choose Your</span> <em>Next Step</em>
+        </h2>
+        <p class="section-subtitle reveal" style="margin-top: 8px">
+          Available after your consultation. Pick the level of support that fits
+          your ambition.
+        </p>
+      </div>
+      <div class="pain-divider reveal visible"></div>
+      <div
+        class="reveal"
+        style="position: relative; z-index: 2; margin-bottom: 44px"
+      >
+        <span class="pkg-next-badge"
+          ><i class="bi bi-arrow-right-circle-fill"></i>Next step · Available
+          after your ₹499 consultation</span
+        >
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg-card reveal">
+          <div class="pkg-tier-badge badge-starter">Starter</div>
+          <div class="pkg-icon starter-icon">
+            <i class="bi bi-compass-fill"></i>
+          </div>
+          <div class="pkg-price">₹34,000</div>
+          <div class="pkg-card-label">One-time · Guided Launch</div>
+          <div class="pkg-card-title">Starter Package</div>
+          <div class="pkg-card-subtitle">Best for Beginners</div>
+          <div class="pkg-card-divider"></div>
+          <ul class="pkg-features">
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Brand name &amp; logo
+            </li>
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Packaging guidance
+            </li>
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Manufacturer connect
+            </li>
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Pricing strategy
+            </li>
+          </ul>
+          <button class="pkg-cta-btn btn-starter">
+            Available After Consultation
+          </button>
+          <div class="pkg-cta-note">Book your ₹499 session first →</div>
+        </div>
+        <div class="pkg-card featured reveal" style="transition-delay: 0.12s">
+          <div class="pkg-tier-badge badge-full">Full Launch</div>
+          <div class="pkg-icon full-icon">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <div class="pkg-price">₹88,000</div>
+          <div class="pkg-card-label">Done-for-You · Complete Execution</div>
+          <div class="pkg-card-title">Full Launch Package</div>
+          <div class="pkg-card-subtitle">Everything handled for you</div>
+          <div class="pkg-card-divider"></div>
+          <ul class="pkg-features">
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Branding + packaging
+            </li>
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Website + marketplace
+            </li>
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Legal + GST support
+            </li>
+            <li>
+              <span class="feat-check"><i class="bi bi-check-lg"></i></span
+              >Complete launch execution
+            </li>
+          </ul>
+          <button class="pkg-cta-btn btn-full">
+            Available After Consultation
+          </button>
+          <div class="pkg-cta-note">Book your ₹499 session first →</div>
+        </div>
+      </div>
+      <p class="pkg-caption reveal" style="transition-delay: 0.24s">
+        Start with the <b>₹499 consultation</b> — we'll help you choose the
+        right package for your budget and goals.
+      </p>
+    </section>
+
+    <section id="d5">
+      <div class="d5-head">
+        <div class="d5-eyebrow reveal">✦ The Collection</div>
+        <h2 class="d5-title reveal">
+          Each <span>Scent</span><br />Tells a Story
+        </h2>
+        <p class="d5-sub reveal">
+          Handcrafted fragrances born from rare ingredients and ancient
+          perfumery traditions.
+        </p>
+      </div>
+
+      <div class="d5-chapter">
+        <div class="d5-ch-img-col reveal">
+          <div class="d5-ch-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&q=80"
+              alt="Velvet Oud"
+            />
+            <div class="d5-ch-img-badge">Chapter I</div>
+          </div>
+        </div>
+
+        <div class="d5-timeline-col">
+          <div class="d5-tline"></div>
+          <div class="d5-tnode">I</div>
+          <div class="d5-tline2"></div>
+        </div>
+
+        <div class="d5-ch-copy-col reveal" style="transition-delay: 0.12s">
+          <div class="d5-ch-tag">Top Notes · Opening</div>
+          <div class="d5-ch-name">Velvet <em>Oud</em></div>
+          <div class="d5-ch-divider"></div>
+          <p class="d5-ch-desc">
+            The opening is an explosion of bergamot and pink pepper — bright,
+            electric, and unapologetic. As the heart unfolds, dark oud and rose
+            absolut weave together into something deeply sensual.
+          </p>
+          <div class="d5-ch-notes">
+            <span class="d5-ch-note">Oud</span>
+            <span class="d5-ch-note">Bergamot</span>
+            <span class="d5-ch-note">Rose Absolut</span>
+            <span class="d5-ch-note">Pink Pepper</span>
+          </div>
+          <div class="d5-ch-price-row">
+            <div class="d5-ch-price">₹8,499</div>
+            <button class="d5-ch-btn">Shop Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d5-chapter flip">
+        <div class="d5-ch-copy-col reveal">
+          <div class="d5-ch-tag">Heart Notes · Warmth</div>
+          <div class="d5-ch-name"><em>Amber</em> Elixir</div>
+          <div class="d5-ch-divider"></div>
+          <p class="d5-ch-desc">
+            A golden warmth that envelops you — smoked amber, saffron threads,
+            and precious resins from the ancient Silk Road. The drydown reveals
+            a creamy sandalwood base that lasts for hours.
+          </p>
+          <div class="d5-ch-notes">
+            <span class="d5-ch-note">Amber</span>
+            <span class="d5-ch-note">Saffron</span>
+            <span class="d5-ch-note">Sandalwood</span>
+            <span class="d5-ch-note">Resin</span>
+          </div>
+          <div class="d5-ch-price-row">
+            <div class="d5-ch-price">₹7,499</div>
+            <button class="d5-ch-btn">Shop Now</button>
+          </div>
+        </div>
+
+        <div class="d5-timeline-col">
+          <div class="d5-tline"></div>
+          <div class="d5-tnode">II</div>
+          <div class="d5-tline2"></div>
+        </div>
+
+        <div class="d5-ch-img-col reveal" style="transition-delay: 0.12s">
+          <div class="d5-ch-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=800&q=80"
+              alt="Amber Elixir"
+            />
+            <div class="d5-ch-img-badge">Chapter II</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d5-chapter">
+        <div class="d5-ch-img-col reveal">
+          <div class="d5-ch-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=800&q=80"
+              alt="Gold Iris"
+            />
+            <div class="d5-ch-img-badge">Chapter III</div>
+          </div>
+        </div>
+
+        <div class="d5-timeline-col">
+          <div class="d5-tline"></div>
+          <div class="d5-tnode">III</div>
+          <div class="d5-tline2 fade"></div>
+        </div>
+
+        <div class="d5-ch-copy-col reveal" style="transition-delay: 0.12s">
+          <div class="d5-ch-tag">Base Notes · Legacy</div>
+          <div class="d5-ch-name">Gold <em>Iris</em></div>
+          <div class="d5-ch-divider"></div>
+          <p class="d5-ch-desc">
+            The final chapter: powdery iris, white musk, and a whisper of
+            vanilla. Light yet unforgettable — the kind of scent people remember
+            long after you've left the room.
+          </p>
+          <div class="d5-ch-notes">
+            <span class="d5-ch-note">Iris</span>
+            <span class="d5-ch-note">White Musk</span>
+            <span class="d5-ch-note">Vanilla</span>
+            <span class="d5-ch-note">Neroli</span>
+          </div>
+          <div class="d5-ch-price-row">
+            <div class="d5-ch-price">₹9,299</div>
+            <button class="d5-ch-btn">Shop Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="value-stack">
+      <div class="vs-inner">
+        <div class="vs-eyebrow reveal">✦ Price Justification</div>
+        <h2 class="vs-title reveal">
+          2-Hour <span>Consultation</span><br />Includes
+        </h2>
+        <p class="vs-sub reveal">
+          Everything you need to launch your perfume brand — in one session.
+        </p>
+
+        <div class="vs-card reveal" style="transition-delay: 0.1s">
+          <div class="vs-card-label">What You Get</div>
+
+          <div class="vs-item">
+            <div class="vs-item-left">
+              <div class="vs-icon"><i class="bi bi-lightbulb"></i></div>
+              <div>
+                <div class="vs-item-name">Brand Strategy Session</div>
+                <div class="vs-item-hint">
+                  Positioning, naming & market differentiation
+                </div>
+              </div>
+            </div>
+            <div class="vs-item-price">₹3,000</div>
+          </div>
+
+          <div class="vs-item">
+            <div class="vs-item-left">
+              <div class="vs-icon"><i class="bi bi-building"></i></div>
+              <div>
+                <div class="vs-item-name">Manufacturer Access</div>
+                <div class="vs-item-hint">
+                  Vetted supplier network & sourcing guide
+                </div>
+              </div>
+            </div>
+            <div class="vs-item-price">₹2,000</div>
+          </div>
+
+          <div class="vs-item">
+            <div class="vs-item-left">
+              <div class="vs-icon"><i class="bi bi-box-seam"></i></div>
+              <div>
+                <div class="vs-item-name">Packaging + Pricing Guidance</div>
+                <div class="vs-item-hint">
+                  Design briefs, margin stacks & retail pricing
+                </div>
+              </div>
+            </div>
+            <div class="vs-item-price">₹2,000</div>
+          </div>
+        </div>
+
+        <div class="vs-total-row reveal" style="transition-delay: 0.2s">
+          <div class="vs-total-label">Total Value</div>
+          <div class="vs-total-price">₹7,000+</div>
+        </div>
+
+        <div class="vs-cta-wrap reveal" style="transition-delay: 0.3s">
+          <div class="vs-cta-label">Today Only</div>
+          <div class="vs-price-big">₹499</div>
+          <div class="vs-price-note">
+            One-time · No recurring fees · Instant access
+          </div>
+          <button class="vs-btn">Book My Consultation →</button>
+          <div class="vs-urgency">
+            Limited slots available — <span>only a few left today</span>
+          </div>
+          <div class="vs-badge-row">
+            <span class="vs-badge">✓ Instant Confirmation</span>
+            <span class="vs-badge">✓ Expert Guidance</span>
+            <span class="vs-badge">✓ 100% Actionable</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta-section">
+      <div class="final-cta-bg"></div>
+      <div class="final-cta-orb final-cta-orb-1"></div>
+      <div class="final-cta-inner">
+        <div class="section-eyebrow reveal">✦ Final CTA</div>
+        <h2 class="section-title reveal">
+          <span class="normal">Stop Overthinking.</span><br /><em
+            >Start Your Brand.</em
+          >
+        </h2>
+        <p class="section-subtitle reveal" style="margin-top: 10px">
+          Book your 2-hour 1:1 consultation with Mayank Tiwari and walk away
+          with complete clarity, a real roadmap, and manufacturer connections —
+          all for just ₹499.
+        </p>
+        <div class="pain-divider reveal visible"></div>
+        <div class="reveal" style="transition-delay: 0.25s">
+          <button class="final-cta-btn">🟠 Start My Perfume Brand</button>
+          <p class="final-cta-note">
+            Secure your slot before it fills up · Only 10 sessions per day
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function doReveal() {
+        document.querySelectorAll(".reveal:not(.visible)").forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.92)
+            el.classList.add("visible");
+        });
+      }
+      setTimeout(doReveal, 80);
+      window.addEventListener("scroll", doReveal, { passive: true });
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const y = window.scrollY;
+
+          // Hero parallax
+          document.querySelectorAll("[data-parallax]").forEach((el) => {
+            el.style.transform = `translateY(${y * parseFloat(el.dataset.parallax)}px) translateZ(0)`;
+          });
+
+          // Testimonials bg parallax
+          const tbg = document.getElementById("testimonialsBgImage");
+          if (tbg) tbg.style.transform = `translateY(${y * 0.2}px)`;
+
+          // Packages bg parallax — same rate as hero (0.25)
+          const pkgBg = document.getElementById("pkgBgImage");
+          if (pkgBg) {
+            const pkgSection = document.getElementById("packages");
+            const pkgTop =
+              pkgSection.getBoundingClientRect().top + window.scrollY;
+            const relY = y - pkgTop;
+            pkgBg.style.transform = `translateY(${relY * 0.25}px) translateZ(0)`;
+          }
+        },
+        { passive: true },
+      );
+
+      (function () {
+        const containers = [
+          document.getElementById("testimonialsParticles"),
+          document.getElementById("painParticles"),
+        ];
+        containers.forEach((container) => {
+          if (!container) return;
+          for (let i = 0; i < 16; i++) {
+            const p = document.createElement("div");
+            p.className = "floating-particle";
+            p.style.left = Math.random() * 100 + "%";
+            p.style.width = p.style.height = Math.random() * 3 + 2 + "px";
+            p.style.animationDuration = Math.random() * 15 + 12 + "s";
+            p.style.animationDelay = Math.random() * 15 + "s";
+            p.style.opacity = Math.random() * 0.6 + 0.2;
+            container.appendChild(p);
+          }
+        });
+      })();
+
+      function openVideoModal(url) {
+        document.getElementById("videoEmbedFrame").src = url + "?autoplay=1";
+        document.getElementById("videoModalOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeVideoModal(e) {
+        if (
+          !e ||
+          e.target === document.getElementById("videoModalOverlay") ||
+          e.currentTarget?.tagName === "BUTTON"
+        ) {
+          document.getElementById("videoModalOverlay").classList.remove("open");
+          document.getElementById("videoEmbedFrame").src = "";
+          document.body.style.overflow = "";
+        }
+      }
+
+      (function () {
+        const track = document.getElementById("aswTrack");
+        if (!track) return;
+        let isDragging = false,
+          startX = 0,
+          scrollLeft = 0,
+          dragVelocity = 0,
+          lastX = 0,
+          rafId;
+        function getCurrentX() {
+          return new WebKitCSSMatrix(getComputedStyle(track).transform).m41;
+        }
+        track.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          startX = lastX = e.pageX;
+          scrollLeft = getCurrentX();
+          track.style.animation = "none";
+          track.style.transform = `translateX(${scrollLeft}px)`;
+          cancelAnimationFrame(rafId);
+        });
+        document.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          dragVelocity = e.pageX - lastX;
+          lastX = e.pageX;
+          track.style.transform = `translateX(${scrollLeft + (e.pageX - startX)}px)`;
+        });
+        document.addEventListener("mouseup", () => {
+          if (!isDragging) return;
+          isDragging = false;
+          momentum();
+        });
+        function momentum() {
+          if (Math.abs(dragVelocity) < 0.5) {
+            track.style.animation = "";
+            track.style.transform = "";
+            return;
+          }
+          track.style.transform = `translateX(${getCurrentX() + dragVelocity}px)`;
+          dragVelocity *= 0.92;
+          rafId = requestAnimationFrame(momentum);
+        }
+        track.addEventListener(
+          "touchstart",
+          (e) => {
+            isDragging = true;
+            startX = lastX = e.touches[0].pageX;
+            scrollLeft = getCurrentX();
+            track.style.animation = "none";
+            track.style.transform = `translateX(${scrollLeft}px)`;
+          },
+          { passive: true },
+        );
+        track.addEventListener(
+          "touchmove",
+          (e) => {
+            if (!isDragging) return;
+            dragVelocity = e.touches[0].pageX - lastX;
+            lastX = e.touches[0].pageX;
+            track.style.transform = `translateX(${scrollLeft + (e.touches[0].pageX - startX)}px)`;
+          },
+          { passive: true },
+        );
+        track.addEventListener("touchend", () => {
+          isDragging = false;
+          momentum();
+        });
+      })();
+    </script>
+  </body>
+</html>
